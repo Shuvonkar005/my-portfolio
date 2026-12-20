@@ -1,0 +1,156 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #06b6d4;
+  color: white;
+}
+
+/* Reusable section styles */
+
+.section-container {
+  width: 100%;
+  max-width: 1152px;
+  margin: auto;
+  padding: 90px 24px;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.section-subtitle {
+  color: #64748b;
+  margin-bottom: 45px;
+}
+
+.dark .section-subtitle {
+  color: #94a3b8;
+}
+
+/* Accent text */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #06b6d4,
+    #818cf8
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reveal animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Buttons */
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #0891b2;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #0e7490;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  border-color: #06b6d4;
+  color: #06b6d4;
+}
+
+/* Cards */
+
+.portfolio-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.dark .portfolio-card {
+  border-color: #263449;
+  background: #111c2e;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: #06b6d4;
+}
+
+/* Skill progress */
+
+.skill-track {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.dark .skill-track {
+  background: #263449;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #818cf8);
+  border-radius: 20px;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .section-container {
+    padding: 65px 20px;
+  }
+}
